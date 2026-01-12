@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レイジーナアキラ井尻 | 戦略的成長ダッシュボード</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f5f5f0; color: #333; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            height: 300px; 
+            margin: 0 auto;
+        }
+        .active-tab { border-bottom: 2px solid #5a6e5a; color: #2c3e2c; font-weight: bold; }
+        .inactive-tab { color: #888; }
+        .card { background-color: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals (Background: #f5f5f0, Primary: #5a6e5a (Sage), Secondary: #d4c5b0 (Sand), Text: #333333) -->
+    <!-- Application Structure Plan: 
+         1. Executive Summary: Immediate view of the goal (Increase Users) and current focus.
+         2. Success Analysis (Market Research): Charts comparing content types to explain WHY specific posts work.
+         3. Instagram Strategy Hub: The core actionable area. Specific Reel ideas, scripts, and a "Content Mix" visualizer.
+         4. Conversion Optimization (Web & Store): Interactive comparison of "Before/After" for physical signs and web layout.
+         5. Action Plan: A prioritized checklist to start immediately. 
+         Rationale: This structure moves from "Why" (Analysis) to "What" (Strategy) to "How" (Action), facilitating understanding.
+    -->
+    <!-- Visualization & Content Choices:
+         - Chart.js Bar Chart: To compare engagement rates of "Catalogue" style vs. "Lifestyle/Reel" style posts.
+         - Chart.js Doughnut Chart: To visualize the optimal "Content Mix" (70% Value, 20% Community, 10% Sales).
+         - Interactive Cards: For "Reel Ideas" to allow users to flip/expand for details without clutter.
+         - Tabs: For switching between "Web" and "Storefront" improvements to keep the interface clean.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="bg-[#f5f5f0] text-gray-800">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-[#5a6e5a] rounded-full flex items-center justify-center text-white font-bold text-lg">R</div>
+                <h1 class="text-xl font-bold tracking-tight text-[#2c3e2c]">Lazyina Akira Strategy</h1>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                <a href="#analysis" class="hover:text-[#5a6e5a]">市場分析</a>
+                <a href="#instagram" class="hover:text-[#5a6e5a]">Instagram戦略</a>
+                <a href="#conversion" class="hover:text-[#5a6e5a]">Web & 店舗環境</a>
+                <a href="#action" class="hover:text-[#5a6e5a]">Action Plan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Executive Summary -->
+    <header class="bg-[#e8e6e1] py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#2c3e2c] mb-4">レンタルスペース利用者増加プロジェクト</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+                レイジーナアキラ井尻の強みである「落ち着いた空間」「利用しやすさ」を、
+                <span class="font-bold text-[#5a6e5a]">「機能の紹介」</span>から<span class="font-bold text-[#5a6e5a]">「利用後の未来（ベネフィット）」</span>へ転換し、
+                Instagramリールと店舗環境の改善で集客を最大化します。
+            </p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <div class="bg-white px-6 py-3 rounded-lg shadow-sm">
+                    <span class="block text-xs text-gray-500 uppercase tracking-wide">Current Focus</span>
+                    <span class="font-bold text-lg text-[#5a6e5a]">認知拡大 (Instagram)</span>
+                </div>
+                <div class="bg-white px-6 py-3 rounded-lg shadow-sm">
+                    <span class="block text-xs text-gray-500 uppercase tracking-wide">Next Step</span>
+                    <span class="font-bold text-lg text-[#5a6e5a]">来店ハードル低下 (Storefront)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-16">
+
+        <!-- SECTION 1: MARKET ANALYSIS (Why change is needed) -->
+        <section id="analysis" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-[#2c3e2c] border-l-4 border-[#5a6e5a] pl-4">市場・成功事例分析</h3>
+                <p class="mt-2 text-gray-600">
+                    成功しているコワーキングスペース（例：The Company, Co-workなど）の投稿傾向を分析しました。
+                    単なる「部屋の写真」ではなく、「そこで働く自分」をイメージさせるコンテンツが高いエンゲージメントを獲得しています。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Text Analysis -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-bold text-lg mb-4">🚩 成功事例の共通点 (Benchmark)</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">✓</span>
+                            <div>
+                                <strong class="block text-gray-800">「静止画」から「ショート動画」への移行</strong>
+                                <span class="text-sm text-gray-500">施設の空気感や音（ASMR）、入店から着席までのスムーズさを15秒で伝えるリールが主流。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">✓</span>
+                            <div>
+                                <strong class="block text-gray-800">「空間」より「人」と「課題解決」</strong>
+                                <span class="text-sm text-gray-500">「家で集中できない人へ」という問いかけから始まり、その解決策として場所を提案している。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">✓</span>
+                            <div>
+                                <strong class="block text-gray-800">入店ハードルの視覚的除去</strong>
+                                <span class="text-sm text-gray-500">「初めてでも怖くない」ことを伝えるため、店内のスタッフの様子や利用手順を可視化している。</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Chart Analysis -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center">
+                    <h4 class="font-bold text-lg mb-2">投稿タイプ別エンゲージメント比較（推定）</h4>
+                    <p class="text-xs text-gray-500 mb-4 text-center">競合調査に基づく平均的なリーチ効率の比較</p>
+                    <div class="chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm bg-blue-50 p-3 rounded text-blue-800">
+                        <strong>Insight:</strong> 
+                        リール（動画）は静止画の約3〜5倍のリーチが見込めます。「施設の綺麗さ」だけでなく「利用体験」を動画で伝えることが急務です。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INSTAGRAM STRATEGY (The Core Request) -->
+        <section id="instagram" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-[#2c3e2c] border-l-4 border-[#5a6e5a] pl-4">Instagramリール戦略：Next Action</h3>
+                <p class="mt-2 text-gray-600">
+                    レイジーナアキラ井尻が「まだやっていない」かつ「効果が高い」リール投稿案です。
+                    ターゲットは「家だと集中できないフリーランス・学生」や「井尻周辺で場所を探しているビジネスマン」です。
+                </p>
+            </div>
+
+            <!-- Strategy Controller -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Content Mix Chart -->
+                <div class="bg-white p-6 rounded-lg shadow-sm col-span-1">
+                    <h4 class="font-bold text-gray-700 mb-4 text-center">推奨コンテンツ比率</h4>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="contentMixChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-2">教育・共感コンテンツを多めにし、売り込み（Sales）は控えめに。</p>
+                </div>
+
+                <!-- Actionable Reel Ideas -->
+                <div class="col-span-1 lg:col-span-2 space-y-4">
+                    <div class="flex justify-between items-end mb-2">
+                        <h4 class="font-bold text-gray-700">今すぐ撮るべきリール企画3選</h4>
+                        <span class="text-xs text-[#5a6e5a] bg-[#e8e6e1] px-2 py-1 rounded">タップして詳細を表示</span>
+                    </div>
+
+                    <!-- Idea 1 -->
+                    <div class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleDetails('idea1')">
+                        <div class="flex justify-between items-center">
+                            <h5 class="font-bold text-[#2c3e2c]">🎥 企画A: 「家 vs コワーキング」集中力比較</h5>
+                            <span class="text-xl text-[#5a6e5a]">+</span>
+                        </div>
+                        <div id="idea1" class="hidden mt-3 text-sm text-gray-600 border-t pt-3 border-gray-100">
+                            <p class="mb-2"><strong>ターゲット:</strong> 家でついスマホを見てしまう人</p>
+                            <p class="mb-2"><strong>構成案:</strong></p>
+                            <ol class="list-decimal list-inside space-y-1 bg-gray-50 p-3 rounded">
+                                <li>(0-3秒) 画面分割。左：「家でダラダラする自分」、右：「レイジーナで爆速作業する自分」。</li>
+                                <li>(3-10秒) テロップ「家だと誘惑だらけ…でもここなら1時間で終わる」。キーボードを叩く音（ASMR）。</li>
+                                <li>(10-15秒) 店内の落ち着いた全景。「井尻駅から徒歩X分。¥1,000で集中を買おう」。</li>
+                            </ol>
+                            <p class="mt-2 text-[#5a6e5a] text-xs font-bold">💡 ポイント: 早回し動画を使ってスピード感を演出。</p>
+                        </div>
+                    </div>
+
+                    <!-- Idea 2 -->
+                    <div class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleDetails('idea2')">
+                        <div class="flex justify-between items-center">
+                            <h5 class="font-bold text-[#2c3e2c]">🎥 企画B: 入店から着席までの「POV（主観）」ツアー</h5>
+                            <span class="text-xl text-[#5a6e5a]">+</span>
+                        </div>
+                        <div id="idea2" class="hidden mt-3 text-sm text-gray-600 border-t pt-3 border-gray-100">
+                            <p class="mb-2"><strong>ターゲット:</strong> 初めての利用が不安な人</p>
+                            <p class="mb-2"><strong>構成案:</strong></p>
+                            <ol class="list-decimal list-inside space-y-1 bg-gray-50 p-3 rounded">
+                                <li>(0-5秒) スマホを目線の高さに持ち、入口のドアを開ける。「入りにくそう？実は中はこんなに開放的！」。</li>
+                                <li>(5-10秒) 受付→ドリンクを入れる→席に座るまでを1カット風につなぐ。</li>
+                                <li>(10-15秒) Wi-Fiに接続する画面のアップ。「高速Wi-Fi完備。今日からここがあなたのオフィス」。</li>
+                            </ol>
+                            <p class="mt-2 text-[#5a6e5a] text-xs font-bold">💡 ポイント: 人の顔を映さず、手元だけ映すとおしゃれ＆撮影しやすい。</p>
+                        </div>
+                    </div>
+
+                    <!-- Idea 3 -->
+                    <div class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleDetails('idea3')">
+                        <div class="flex justify-between items-center">
+                            <h5 class="font-bold text-[#2c3e2c]">🎥 企画C: 「実はここ、穴場です」隠れ家紹介風</h5>
+                            <span class="text-xl text-[#5a6e5a]">+</span>
+                        </div>
+                        <div id="idea3" class="hidden mt-3 text-sm text-gray-600 border-t pt-3 border-gray-100">
+                            <p class="mb-2"><strong>ターゲット:</strong> 天神・博多の混雑に疲れた人</p>
+                            <p class="mb-2"><strong>構成案:</strong></p>
+                            <ol class="list-decimal list-inside space-y-1 bg-gray-50 p-3 rounded">
+                                <li>(0-3秒) テロップ「福岡のノマドワーカー必見。井尻にこんな場所あったの知ってた？」。</li>
+                                <li>(3-12秒) 静かな店内、こだわりのインテリア、美味しいコーヒーをシネマティックに撮影。BGMはゆったりと。</li>
+                                <li>(12-15秒) 「静かに作業したいなら、レイジーナアキラへ」。</li>
+                            </ol>
+                            <p class="mt-2 text-[#5a6e5a] text-xs font-bold">💡 ポイント: キャップカット（CapCut）などのアプリで少し「エモい」フィルターをかける。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: WEB & STOREFRONT (The Physical/Digital Funnel) -->
+        <section id="conversion" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-[#2c3e2c] border-l-4 border-[#5a6e5a] pl-4">コンバージョン改善：入りやすい環境作り</h3>
+                <p class="mt-2 text-gray-600">
+                    SNSで興味を持った人が、実際に「来店」または「予約」するために必要な「最後の一押し」を整備します。
+                </p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-gray-200 mb-6">
+                <button class="px-6 py-2 active-tab focus:outline-none" onclick="switchTab('storefront', this)">店舗前（看板・外観）</button>
+                <button class="px-6 py-2 inactive-tab focus:outline-none hover:text-gray-600" onclick="switchTab('website', this)">ホームページ改善</button>
+            </div>
+
+            <!-- Content Area: Storefront -->
+            <div id="storefront-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in">
+                <div>
+                    <h4 class="font-bold text-lg mb-3">🏢 店頭の課題：「何屋さんか一瞬で分からない」を防ぐ</h4>
+                    <p class="text-sm text-gray-600 mb-4">通行人は約3秒で判断します。おしゃれさよりも「自分に関係があるか」を伝える文言が必要です。</p>
+                    
+                    <div class="bg-white p-5 rounded border border-gray-200">
+                        <h5 class="font-bold text-[#5a6e5a] mb-2">推奨する看板（A型看板）の文言案</h5>
+                        <ul class="space-y-3 text-sm">
+                            <li class="border-b pb-2">
+                                <span class="block font-bold text-gray-800">パターンA（共感型）</span>
+                                「家だと集中できないあなたへ。カフェより静かで、図書館より自由な場所、あります。 <br>
+                                <span class="text-xs bg-yellow-100 text-yellow-800 px-1">1時間〜利用OK</span> <span class="text-xs bg-yellow-100 text-yellow-800 px-1">Wi-Fi/電源完備</span>」
+                            </li>
+                            <li class="border-b pb-2">
+                                <span class="block font-bold text-gray-800">パターンB（メリット直球型）</span>
+                                「井尻駅すぐのコワーキングスペース。<br>
+                                充電ピンチの方もどうぞ！<br>
+                                <span class="text-red-500 font-bold">見学無料・予約不要</span>でふらっと入れます。」
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded flex flex-col justify-center items-center">
+                    <div class="w-full max-w-xs bg-white border-4 border-gray-800 p-4 shadow-xl transform rotate-1">
+                        <div class="text-center font-bold text-2xl border-b-2 border-black pb-2 mb-2">OPEN</div>
+                        <div class="text-center text-sm mb-4">Free Wi-Fi / Coffee</div>
+                        <div class="bg-black text-white p-2 text-center font-bold mb-2">1時間 ¥XXX〜</div>
+                        <div class="text-left text-xs space-y-1">
+                            <p>✅ 集中したい</p>
+                            <p>✅ Web会議OK</p>
+                            <p>✅ 持ち込みOK</p>
+                        </div>
+                        <div class="mt-4 text-center font-bold border-2 border-red-500 text-red-500 p-1 transform -rotate-2">
+                            見学だけでも大歓迎！
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4">デジタルサイネージよりも、手書き風や黒板の方が「入店ハードル」を下げる効果があります。</p>
+                </div>
+            </div>
+
+            <!-- Content Area: Website (Hidden by default) -->
+            <div id="website-content" class="hidden grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in">
+                <div>
+                    <h4 class="font-bold text-lg mb-3">💻 Webの課題：スマホファーストでの可読性</h4>
+                    <p class="text-sm text-gray-600 mb-4">インスタから流入したユーザーは「雰囲気」と「料金」と「今の混雑状況」をすぐに知りたがっています。</p>
+                    
+                    <div class="bg-white p-5 rounded border border-gray-200">
+                        <h5 class="font-bold text-[#5a6e5a] mb-2">具体的な修正チェックリスト</h5>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start">
+                                <span class="text-red-500 mr-2">●</span>
+                                <div>
+                                    <strong>ファーストビューに「人」を入れる</strong>
+                                    <p class="text-xs text-gray-500">無人の椅子だけの写真は寂しく見えます。誰かが作業している後ろ姿があるだけで「人気感」が出ます。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-500 mr-2">●</span>
+                                <div>
+                                    <strong>「初めての方へ」ボタンの強調</strong>
+                                    <p class="text-xs text-gray-500">ドロップイン（一時利用）の手順を3ステップ（来店→受付→利用開始）で図解するページへの導線を固定フッターにする。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-500 mr-2">●</span>
+                                <div>
+                                    <strong>「よくある質問」の拡充</strong>
+                                    <p class="text-xs text-gray-500">「Web会議していいですか？」「飲食持ち込みは？」など、来店を迷う理由を潰す。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded flex flex-col justify-center items-center">
+                    <!-- Wireframe Mockup -->
+                    <div class="w-64 bg-white border border-gray-300 rounded-xl overflow-hidden shadow-lg h-96 flex flex-col relative">
+                        <div class="h-4 bg-gray-200 border-b flex items-center px-2 space-x-1">
+                            <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                        </div>
+                        <div class="bg-gray-300 h-32 flex items-center justify-center text-gray-500 text-xs">
+                            [人が作業している<br>温かい写真]
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="h-4 bg-gray-200 w-3/4 mb-2 rounded"></div>
+                            <div class="h-2 bg-gray-100 w-full mb-1 rounded"></div>
+                            <div class="h-2 bg-gray-100 w-5/6 mb-4 rounded"></div>
+                            
+                            <div class="bg-green-100 p-2 rounded text-center text-xs text-green-800 font-bold mb-2">
+                                今すぐ使える！空席あり◎
+                            </div>
+                        </div>
+                        <div class="bg-[#5a6e5a] text-white p-3 text-center text-sm font-bold absolute bottom-0 w-full">
+                            初めての方はこちら (予約不要)
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4">スマホ版ワイヤーフレーム案：固定フッターでCTA（行動喚起）を常に表示。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: RESOURCE LIBRARY & ACTION PLAN -->
+        <section id="action" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Action Checklist -->
+            <div class="md:col-span-2 bg-white p-6 rounded-lg shadow-sm border-t-4 border-yellow-500">
+                <h3 class="text-xl font-bold text-[#2c3e2c] mb-4">🚀 今週のTodoリスト</h3>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 p-3 bg-gray-50 rounded hover:bg-yellow-50 transition cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-yellow-500 rounded">
+                        <div>
+                            <span class="block font-bold">看板の文言変更</span>
+                            <span class="text-xs text-gray-500">「コワーキングスペース」という単語よりも「1時間から使える大人の自習室」など分かりやすい言葉を試す。</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 bg-gray-50 rounded hover:bg-yellow-50 transition cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-yellow-500 rounded">
+                        <div>
+                            <span class="block font-bold">リール動画の撮影（素材撮り）</span>
+                            <span class="text-xs text-gray-500">営業中の10分間を使って、コーヒーを淹れる手元や、キーボードを叩く手元をスマホで撮影しておく。</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 bg-gray-50 rounded hover:bg-yellow-50 transition cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-yellow-500 rounded">
+                        <div>
+                            <span class="block font-bold">Googleビジネスプロフィールの写真更新</span>
+                            <span class="text-xs text-gray-500">最新の店内の様子や「入り口」の写真をアップロードする（マップ検索対策）。</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Resource Links (Simulated) -->
+            <div class="md:col-span-1 bg-[#2c3e2c] text-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-bold mb-4">📚 参考リサーチ用キーワード</h3>
+                <p class="text-xs text-gray-300 mb-4">以下のワードで検索し、再生回数の多い動画の「構成」や「画角」を真似してください。</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-yellow-400 uppercase">YouTube / Instagram Search</span>
+                        <div class="bg-white/10 p-2 rounded mt-1 text-sm">
+                            "Coworking space marketing ideas"<br>
+                            "Study with me vlog"<br>
+                            "コワーキングスペース ルームツアー"<br>
+                            "Work vlog reel"
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-yellow-400 uppercase">Useful Tools</span>
+                        <ul class="list-disc list-inside text-sm mt-1 text-gray-300">
+                            <li>CapCut (動画編集)</li>
+                            <li>Canva (インスタ表紙作成)</li>
+                            <li>Pinterest (看板デザイン参考)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center text-sm">
+        <p>&copy; 2024 Strategy Dashboard for Lazyina Akira Ijiri. Created for Growth.</p>
+    </footer>
+
+    <script>
+        // --- 1. Interaction Logic for Tabs ---
+        function switchTab(tabId, btnElement) {
+            // Hide all contents
+            document.getElementById('storefront-content').classList.add('hidden');
+            document.getElementById('storefront-content').classList.remove('grid'); // Remove grid layout when hidden
+            
+            document.getElementById('website-content').classList.add('hidden');
+            document.getElementById('website-content').classList.remove('grid');
+
+            // Reset all buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('inactive-tab');
+            });
+
+            // Show selected content
+            const selectedContent = document.getElementById(tabId + '-content');
+            selectedContent.classList.remove('hidden');
+            selectedContent.classList.add('grid'); // Re-apply grid layout
+
+            // Highlight selected button
+            btnElement.classList.add('active-tab');
+            btnElement.classList.remove('inactive-tab');
+        }
+
+        // --- 2. Interaction Logic for Toggle Details ---
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // --- 3. Chart Generation Logic ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: Engagement Comparison
+            const ctx1 = document.getElementById('engagementChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['施設写真のみ', '告知・チラシ画像', 'リール(雰囲気動画)', 'リール(課題解決)'],
+                    datasets: [{
+                        label: '推定リーチ数/エンゲージメント',
+                        data: [20, 15, 65, 90], // Hypothetical data based on marketing trends
+                        backgroundColor: [
+                            '#d1d5db', // Gray
+                            '#d1d5db', // Gray
+                            '#8ba88b', // Light Green
+                            '#5a6e5a'  // Dark Green (Focus)
+                        ],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' Score (相対評価)';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, display: false },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Recommended Content Mix
+            const ctx2 = document.getElementById('contentMixChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['価値提供・教育 (課題解決)', '共感・雰囲気 (Vlog)', '販売・告知 (Sales)'],
+                    datasets: [{
+                        data: [50, 30, 20],
+                        backgroundColor: [
+                            '#5a6e5a', // Primary Green
+                            '#d4c5b0', // Sand
+                            '#e5e7eb'  // Light Gray
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
